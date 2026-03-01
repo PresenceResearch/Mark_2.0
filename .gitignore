@@ -1,0 +1,25 @@
+# Secrets
+.env
+*.env
+.spotify_tokens.json
+mcp.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+
+# Data
+*.db
+*.sqlite
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Testing
+.pytest_cache/

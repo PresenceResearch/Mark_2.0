@@ -1,0 +1,2 @@
+[console_scripts]
+m2 = mark2.cli:cli

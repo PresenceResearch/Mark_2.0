@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mark2"
+version = "0.1.0"
+description = "Mark 2.0 — second brain as a persistent daemon"
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.1",
+    "python-telegram-bot[job-queue]>=20.0",
+    "anthropic>=0.40",
+    "openai>=1.0",
+    "ollama>=0.2",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "chromadb>=0.4",
+    "sentence-transformers>=2.2",
+    "trafilatura>=1.6",
+    "pdfplumber>=0.10",
+    "openai-whisper>=20231117",
+    "duckduckgo-search>=3.9",
+    "spotipy>=2.23",
+]
+
+[project.scripts]
+m2 = "mark2.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mark2*"]
+
+[tool.setuptools.package-data]
+mark2 = ["prompts/*.yaml"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "pytest-asyncio>=0.21",
+    "ruff>=0.1.0",
+    "mypy>=1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "D", "UP", "B", "C4", "SIM"]
+ignore = ["D100", "D104"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
