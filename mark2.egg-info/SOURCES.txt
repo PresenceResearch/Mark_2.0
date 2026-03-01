@@ -1,3 +1,4 @@
+README.md
 pyproject.toml
 mark2/__init__.py
 mark2/cli.py
