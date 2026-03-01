@@ -6,7 +6,8 @@ import json
 import os
 from pathlib import Path
 
-M2_DIR = Path.home() / ".mark2"
+# Support Railway persistent storage
+M2_DIR = Path(os.getenv("M2_DIR", Path.home() / ".mark2"))
 CONFIG_FILE = M2_DIR / "config.json"
 ENV_FILE = M2_DIR / ".env"
 LOG_DIR = M2_DIR / "logs"
